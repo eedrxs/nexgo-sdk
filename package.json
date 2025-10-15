@@ -1,0 +1,66 @@
+{
+  "name": "nexgo-webview-sdk",
+  "version": "1.0.0",
+  "description": "TypeScript SDK for Nexgo device APIs (Printer, Scanner, Pinpad, Beeper)",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "require": "./dist/react/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc && npm run build:esm && npm run build:cjs",
+    "build:esm": "tsc --module esnext --outDir dist/esm --declaration false --declarationMap false",
+    "build:cjs": "tsc --module commonjs --outDir dist/cjs --declaration false --declarationMap false",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "nexgo",
+    "printer",
+    "scanner",
+    "pinpad",
+    "pos",
+    "android",
+    "device-sdk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eedrxs/nexgo-sdk.git"
+  },
+  "author": "Idris Abdul-Lateef",
+  "bugs": {
+    "url": "https://github.com/eedrxs/nexgo-sdk/issues"
+  },
+  "homepage": "https://github.com/eedrxs/nexgo-sdk#readme",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.0.0"
+  }
+}
